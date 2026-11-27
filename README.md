@@ -8,13 +8,13 @@ Praticar HTML, CSS e JavaScript construindo algo que eu realmente use.
 
 ## Versão 1: o que terá
 
-- Cadastrar um gasto com: **nome**, **descrição**, **valor** e **data**
-- Listar na tela todos os gastos cadastrados
-- Mostrar o **total** dos gastos, atualizado automaticamente
-- Manter os gastos salvos ao recarregar a página (`localStorage`)
-- **Excluir** um gasto
+- Cadastrar um gasto com: **nome**, **descrição**, **valor** e **data** ✅
+- Listar na tela todos os gastos cadastrados ✅
+- Mostrar o **total** dos gastos, atualizado automaticamente ✅
+- Manter os gastos salvos ao recarregar a página (`localStorage`) ✅
+- **Excluir** um gasto ✅
 - **Editar** um gasto
-- Validação básica dos campos (vazio, valor inválido)
+- Validação básica dos campos (vazio, valor inválido) ✅
 
 ## Fora da versão 1
 
