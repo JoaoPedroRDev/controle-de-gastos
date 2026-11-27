@@ -18,14 +18,21 @@ let lista = carregarGastos();
 let idEmEdicao = null;
 
 function criarId() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
 function converterParaCentavos(valorInformado) {
-  if (valorInformado === "" || valorInformado === null || valorInformado === undefined) {
+  if (
+    valorInformado === "" ||
+    valorInformado === null ||
+    valorInformado === undefined
+  ) {
     return null;
   }
 
@@ -60,7 +67,9 @@ function normalizarGasto(gasto) {
   return {
     id: String(gasto.id || criarId()),
     nome: nomeLimpo.slice(0, 60),
-    descricao: String(gasto.descricao || "").trim().slice(0, 180),
+    descricao: String(gasto.descricao || "")
+      .trim()
+      .slice(0, 180),
     data: dataLimpa,
     valorEmCentavos,
   };
@@ -113,7 +122,9 @@ function salvarGastos() {
     return true;
   } catch (error) {
     console.error("Não foi possível salvar os gastos.", error);
-    mostrarMensagem("Não foi possível salvar. Verifique o armazenamento do navegador.");
+    mostrarMensagem(
+      "Não foi possível salvar. Verifique o armazenamento do navegador.",
+    );
     return false;
   }
 }
@@ -141,7 +152,8 @@ function validarFormulario() {
   if (!data.value) return "Selecione a data do gasto.";
   if (!dataEhValida(data.value)) return "Informe uma data válida.";
 
-  if (valorEmCentavos === null) return "Informe um valor válido a partir de R$ 0,01.";
+  if (valorEmCentavos === null)
+    return "Informe um valor válido a partir de R$ 0,01.";
   return null;
 }
 
@@ -165,7 +177,9 @@ function iniciarEdicao(id) {
   botaoCancelar.hidden = false;
   modoEdicao.hidden = false;
   mostrarMensagem("");
-  document.getElementById("novo-gasto").scrollIntoView({ behavior: "smooth", block: "start" });
+  document
+    .getElementById("novo-gasto")
+    .scrollIntoView({ behavior: "smooth", block: "start" });
   nome.focus();
 }
 
@@ -187,17 +201,27 @@ function mostrarGasto(gasto) {
   const conteudo = criarElemento("div", "gasto__conteudo");
   conteudo.appendChild(criarElemento("strong", "gasto__nome", gasto.nome));
   if (gasto.descricao) {
-    conteudo.appendChild(criarElemento("p", "gasto__descricao", gasto.descricao));
+    conteudo.appendChild(
+      criarElemento("p", "gasto__descricao", gasto.descricao),
+    );
   }
 
-  const dataElemento = criarElemento("time", "gasto__data", formatarData(gasto.data));
+  const dataElemento = criarElemento(
+    "time",
+    "gasto__data",
+    formatarData(gasto.data),
+  );
   dataElemento.dateTime = gasto.data;
   conteudo.appendChild(dataElemento);
   item.appendChild(conteudo);
 
   const lateral = criarElemento("div", "gasto__lateral");
   lateral.appendChild(
-    criarElemento("strong", "gasto__valor", `R$ ${formatarMoeda(gasto.valorEmCentavos)}`),
+    criarElemento(
+      "strong",
+      "gasto__valor",
+      `R$ ${formatarMoeda(gasto.valorEmCentavos)}`,
+    ),
   );
 
   const acoes = criarElemento("div", "gasto__acoes");
@@ -227,8 +251,7 @@ function renderizar() {
   );
 
   total.textContent = formatarMoeda(somaEmCentavos);
-  quantidadeGastos.textContent =
-    `${lista.length} ${lista.length === 1 ? "gasto" : "gastos"}`;
+  quantidadeGastos.textContent = `${lista.length} ${lista.length === 1 ? "gasto" : "gastos"}`;
   estadoVazio.hidden = lista.length > 0;
   listagem.hidden = lista.length === 0;
 }

@@ -18,7 +18,9 @@
       <section id="novo-gasto" aria-labelledby="titulo-novo-gasto">
         <div class="secao__cabecalho">
           <h2 id="titulo-novo-gasto">Novo gasto</h2>
-          <span id="modo-edicao" class="modo-edicao" hidden>Modo de edição</span>
+          <span id="modo-edicao" class="modo-edicao" hidden
+            >Modo de edição</span
+          >
         </div>
 
         <form id="formulario" novalidate>
@@ -67,10 +69,20 @@
             </div>
           </div>
 
-          <p id="mensagem-formulario" class="mensagem" role="alert" aria-live="polite"></p>
+          <p
+            id="mensagem-formulario"
+            class="mensagem"
+            role="alert"
+            aria-live="polite"
+          ></p>
           <div class="acoes-formulario">
             <button id="botao-enviar" type="submit">Adicionar gasto</button>
-            <button id="botao-cancelar" class="botao--secundario" type="button" hidden>
+            <button
+              id="botao-cancelar"
+              class="botao--secundario"
+              type="button"
+              hidden
+            >
               Cancelar
             </button>
           </div>
@@ -87,7 +99,9 @@
           <p>Adicione seu primeiro gasto usando o formulário acima.</p>
         </div>
         <ul id="listagem" aria-label="Lista de gastos"></ul>
-        <p class="total">Total gasto: <strong>R$ <span id="total">0,00</span></strong></p>
+        <p class="total">
+          Total gasto: <strong>R$ <span id="total">0,00</span></strong>
+        </p>
       </section>
     </main>
 
