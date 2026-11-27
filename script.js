@@ -20,6 +20,20 @@ function mostrarGasto(gasto) {
   const item = document.createElement("li");
   item.textContent = `${gasto.nome} - R$ ${gasto.valor}`;
   listagem.appendChild(item);
+  const button = document.createElement("button");
+  button.textContent = "Remover";
+  item.appendChild(button);
+  button.addEventListener("click", function () {
+    // remove do array
+    const index = lista.indexOf(gasto);
+    lista.splice(index, 1);
+    // remove do localStorage
+    localStorage.setItem("gastos", JSON.stringify(lista));
+    // remove da tela
+    listagem.removeChild(item);
+    // atualiza o total
+    somarValores();
+  });
 }
 
 // Soma o valor de todos os gastos e mostra no total
