@@ -8,50 +8,88 @@
   </head>
 
   <body>
-    <header>
-      <h1>Seu Controlador de Gastos Pessoais</h1>
-      <p>Controle seus gastos do dia a dia por aqui, simples e prático!</p>
-      <p>Controle do seu JEITO!</p>
-    </header>
+    <main>
+      <header class="cabecalho">
+        <span class="cabecalho__marca">Financeiro pessoal</span>
+        <h1>Controle seus gastos</h1>
+        <p>Registre suas despesas e acompanhe o total em um só lugar.</p>
+      </header>
 
-    <section id="novo-gasto">
-      <h2>Novo Gasto</h2>
-      <form id="formulario">
-        <div>
-          <label for="nome">Dê um nome pro gasto:</label>
-          <input type="text" name="nome" id="nome" required />
+      <section id="novo-gasto" aria-labelledby="titulo-novo-gasto">
+        <div class="secao__cabecalho">
+          <h2 id="titulo-novo-gasto">Novo gasto</h2>
+          <span id="modo-edicao" class="modo-edicao" hidden>Modo de edição</span>
         </div>
 
-        <div>
-          <label for="descricao">Faça uma breve descrição (Opcional)</label>
-          <textarea name="descricao" id="descricao"></textarea>
-        </div>
+        <form id="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome do gasto</label>
+            <input
+              type="text"
+              name="nome"
+              id="nome"
+              maxlength="60"
+              autocomplete="off"
+              placeholder="Ex: Supermercado"
+              required
+            />
+          </div>
 
-        <div>
-          <label for="data">Digite a data</label>
-          <input type="date" name="data" id="data" required />
-        </div>
+          <div class="campo campo--descricao">
+            <label for="descricao">Descrição <span>(opcional)</span></label>
+            <textarea
+              name="descricao"
+              id="descricao"
+              maxlength="180"
+              placeholder="Ex: Compras da semana"
+            ></textarea>
+          </div>
 
-        <div>
-          <label for="valor">Quanto está gastando:</label>
-          <input
-            name="valor"
-            id="valor"
-            type="number"
-            required
-            step="0.01"
-            min="0.10"
-          />
-        </div>
-        <button type="submit">Enviar</button>
-      </form>
-    </section>
+          <div class="campo">
+            <label for="data">Data</label>
+            <input type="date" name="data" id="data" required />
+          </div>
 
-    <section id="lista">
-      <h2>Lista dos gastos</h2>
-      <ul id="listagem"></ul>
-      <p>Total gasto: R$ <span id="total"></span></p>
-    </section>
+          <div class="campo">
+            <label for="valor">Valor</label>
+            <div class="campo-moeda">
+              <span aria-hidden="true">R$</span>
+              <input
+                name="valor"
+                id="valor"
+                type="number"
+                required
+                step="0.01"
+                min="0.01"
+                inputmode="decimal"
+                placeholder="0,00"
+              />
+            </div>
+          </div>
+
+          <p id="mensagem-formulario" class="mensagem" role="alert" aria-live="polite"></p>
+          <div class="acoes-formulario">
+            <button id="botao-enviar" type="submit">Adicionar gasto</button>
+            <button id="botao-cancelar" class="botao--secundario" type="button" hidden>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="lista" aria-labelledby="titulo-lista">
+        <div class="secao__cabecalho">
+          <h2 id="titulo-lista">Meus gastos</h2>
+          <span id="quantidade-gastos" class="contador">0 gastos</span>
+        </div>
+        <div id="estado-vazio" class="estado-vazio">
+          <strong>Nenhum gasto registrado</strong>
+          <p>Adicione seu primeiro gasto usando o formulário acima.</p>
+        </div>
+        <ul id="listagem" aria-label="Lista de gastos"></ul>
+        <p class="total">Total gasto: <strong>R$ <span id="total">0,00</span></strong></p>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>

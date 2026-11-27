@@ -6,15 +6,15 @@ Aplicação web para registrar gastos pessoais e acompanhar quanto foi gasto no 
 
 Praticar HTML, CSS e JavaScript construindo algo que eu realmente use.
 
-## Versão 1: o que terá
+## Funcionalidades
 
-- Cadastrar um gasto com: **nome**, **descrição**, **valor** e **data** ✅
-- Listar na tela todos os gastos cadastrados ✅
-- Mostrar o **total** dos gastos, atualizado automaticamente ✅
-- Manter os gastos salvos ao recarregar a página (`localStorage`) ✅
-- **Excluir** um gasto ✅
-- **Editar** um gasto
-- Validação básica dos campos (vazio, valor inválido) ✅
+- Cadastro de gastos com nome, descrição, data e valor
+- Lista dos gastos cadastrados
+- Cálculo automático do total
+- Persistência no navegador com `localStorage`
+- Edição e exclusão de gastos
+- Validação dos dados e recuperação segura de registros inválidos
+- Layout responsivo para computador e celular
 
 ## Fora da versão 1
 
