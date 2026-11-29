@@ -80,9 +80,19 @@ function carregarGastos() {
     const dados = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (!Array.isArray(dados)) return [];
 
-    return dados
+    const listaLimpa = dados
       .map((gasto) => normalizarGasto(gasto))
       .filter((gasto) => gasto !== null);
+
+    if (JSON.stringify(listaLimpa) !== JSON.stringify(dados)) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(listaLimpa));
+      } catch (error) {
+        console.error("Não foi possível atualizar os gastos salvos.", error);
+      }
+    }
+
+    return listaLimpa;
   } catch (error) {
     console.warn("Não foi possível carregar os gastos salvos.", error);
     return [];
@@ -188,8 +198,12 @@ function removerGasto(id) {
   if (!gasto) return;
   if (!window.confirm(`Remover o gasto "${gasto.nome}"?`)) return;
 
+  const anterior = lista;
   lista = lista.filter((item) => item.id !== id);
-  if (!salvarGastos()) return;
+  if (!salvarGastos()) {
+    lista = anterior;
+    return;
+  }
   if (idEmEdicao === id) limparFormulario();
   renderizar();
 }
@@ -241,9 +255,14 @@ function mostrarGasto(gasto) {
   listagem.appendChild(item);
 }
 
+function compararPorData(a, b) {
+  if (a.data === b.data) return 0;
+  return a.data < b.data ? 1 : -1;
+}
+
 function renderizar() {
   listagem.replaceChildren();
-  lista.forEach(mostrarGasto);
+  [...lista].sort(compararPorData).forEach(mostrarGasto);
 
   const somaEmCentavos = lista.reduce(
     (soma, gasto) => soma + gasto.valorEmCentavos,
@@ -271,6 +290,8 @@ form.addEventListener("submit", (event) => {
     valorEmCentavos: converterParaCentavos(valor.value),
   };
 
+  const anterior = lista.slice();
+
   if (idEmEdicao) {
     const indice = lista.findIndex((gasto) => gasto.id === idEmEdicao);
     if (indice === -1) {
@@ -279,10 +300,13 @@ form.addEventListener("submit", (event) => {
     }
     lista[indice] = { ...lista[indice], ...dadosGasto };
   } else {
-    lista.push({ id: criarId(), ...dadosGasto });
+    lista = [...lista, { id: criarId(), ...dadosGasto }];
   }
 
-  if (!salvarGastos()) return;
+  if (!salvarGastos()) {
+    lista = anterior;
+    return;
+  }
   limparFormulario();
   renderizar();
 });
